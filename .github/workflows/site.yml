@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - run: npm list @vercel/blob iron-session
       - run: npm test --if-present
       - run: npm run build
         env:
