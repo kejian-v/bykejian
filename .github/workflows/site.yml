@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
@@ -19,3 +19,15 @@ jobs:
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+      - name: Test a disposable, isolated copy with mock storage
+        run: |
+          mkdir -p "$RUNNER_TEMP/reader"
+          cp -R app lib tests next.config.mjs package.json "$RUNNER_TEMP/reader/"
+          cd "$RUNNER_TEMP/reader"
+          cp -a "$GITHUB_WORKSPACE/node_modules" node_modules
+          sed -i "s|'@vercel/blob'|'../tests/bucket.mjs'|" lib/studio.js
+          npm install --prefix "$RUNNER_TEMP/browser" playwright-core@1.56.1 --no-audit --no-fund
+          export NEXT_TELEMETRY_DISABLED=1
+          npm run build
+          STUDIO_EMAIL=test@example.invalid BLOB_READ_WRITE_TOKEN=test-only npm start -- --hostname 127.0.0.1 &
+          node tests/flow.mjs

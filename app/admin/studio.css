@@ -1,0 +1,50 @@
+body:has(.studio){margin:0;background:#f7f6f2}
+.studio{--line:#dcdcd2;--green:#1e463d;margin:auto;width:min(1110px,92%);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#20261f;padding-bottom:80px}
+.studio *{box-sizing:border-box;min-width:0}
+.studio nav,.studio .toolbar,.studio .tools,.studio .work,.studio .actions,.studio .tabs,.studio .message{display:flex;align-items:center;gap:16px}
+.studio nav{height:80px;border-bottom:1px solid var(--line);font-size:13px}
+.studio nav a:first-child{font:bold 16px Arial;letter-spacing:.15em}
+.studio nav span{border-left:1px solid #aaa;padding-left:18px}
+.studio nav div,.studio .tools>div,.studio .toolbar span,.studio .meta,.studio .shot>div{flex:1}
+.studio fieldset{margin:0;padding:0;border:0}
+.studio a{color:inherit;text-decoration:none}
+.studio a.inline,.studio a:hover,.studio button:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+.studio h1,.studio h2,.studio p{margin:0}
+.studio h1{font-size:32px;font-weight:500;margin:4px 0 18px}
+.studio h2{font-size:18px;font-weight:500;overflow-wrap:anywhere}
+.studio p,.studio small,.studio .toolbar span{color:#6e736a;font-size:14px}
+.studio .kicker{font:11px Arial;letter-spacing:.21em;font-weight:bold;color:var(--green)}
+.studio button,.studio .visit{border:0;cursor:pointer;font:inherit;color:inherit;background:none;padding:9px 0;white-space:nowrap;font-size:14px}
+.studio :disabled:not(fieldset){cursor:default;opacity:.42}
+.studio .primary,.studio .secondary,.studio .visit{padding:11px 19px;border-radius:5px;border:1px solid var(--line)}
+.studio .primary{border-color:var(--green);background:var(--green);color:white}
+.studio .secondary{background:white}
+.studio .danger{color:#a0452d}
+.studio .message{justify-content:space-between;position:sticky;top:0;background:#deeadf;padding:10px 16px;z-index:4;color:#183d34}
+.studio .gate{max-width:460px;margin:8vh auto;background:white;padding:clamp(25px,4vw,48px);border:1px solid var(--line);border-radius:10px}
+.studio .gate .primary{width:100%;margin-top:22px}
+.studio label{display:block;font-size:14px;margin-top:20px}
+.studio input:not([type=checkbox]),.studio textarea{font-family:inherit;font-size:16px;line-height:1.75;border:1px solid var(--line);background:white;padding:11px 14px;width:100%;margin-top:6px;border-radius:5px;color:inherit;resize:vertical}
+.studio input.headline{font-size:24px}
+.studio input:focus,.studio textarea:focus{outline:2px solid #689886}
+.studio .tools{margin:48px auto 15px;flex-wrap:wrap}
+.studio .tabs{gap:32px;border-bottom:1px solid var(--line)}
+.studio .tabs button[aria-pressed=true]{border-bottom:2px solid var(--green);font-weight:bold}
+.studio .empty{text-align:center;padding:13vh 0}
+.studio .empty p{margin-top:10px}
+.studio .work{border-bottom:1px solid var(--line);padding:18px 0}
+.studio .tile,.studio .work img,.studio .shot img{width:78px;height:78px;object-fit:cover;border-radius:4px;background:#e9e8df;display:grid;place-items:center;font:26px serif}
+.studio .actions{font-size:14px}
+.studio .toolbar{position:sticky;top:0;background:#f7f6f2;z-index:2;padding:15px 0;border-bottom:1px solid var(--line)}
+.studio .editor{display:grid;grid-template-columns:1.65fr 1fr;gap:5vw;margin-top:12px}
+.studio .pair{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.studio .check{display:flex;align-items:center;gap:9px}
+.studio .check input{width:18px;height:18px;accent-color:var(--green)}
+.studio aside{margin-top:20px}
+.studio .upload{display:block;text-align:center;position:relative;border:1px dashed #929e92;color:var(--green);padding:24px 8px;background:#f0f1ea;cursor:pointer;border-radius:5px}
+.studio .upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.studio .upload:focus-within{outline:2px solid var(--green)}
+.studio .shot{display:flex;gap:12px;margin-top:18px;align-items:center}
+.studio .shot .actions{gap:12px}
+.studio .shot button{font-size:13px}
+@media(max-width:800px){.studio .editor{display:block}.studio .work{flex-wrap:wrap;gap:8px 14px}.studio .work .actions{width:100%;justify-content:flex-end}.studio .tools>div{flex-basis:100%}.studio .tools{margin:30px auto 16px;gap:8px}.studio nav,.studio .toolbar{gap:12px}.studio .primary,.studio .secondary,.studio .visit{padding:9px 12px}.studio .toolbar span,.studio nav span{display:none}.studio .toolbar{justify-content:space-between}.studio .work small{font-size:12px}.studio nav a:first-child{font-size:14px}.studio .editor label{margin-top:15px}.studio .gate{margin:5vh auto}.studio .pair{grid-template-columns:1fr 1fr}}

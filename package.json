@@ -12,7 +12,7 @@
     "next": "16.3.4",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "@vercel/blob": "latest",
+    "@vercel/blob": "3.0.1",
     "iron-session": "8.0.4"
   }
 }

@@ -25,7 +25,8 @@ export async function GET() {
 }
 export async function POST(req) {
   const origin = req.headers.get('origin')
-  if (origin !== req.nextUrl.origin || req.headers.get('x-studio') !== '1') return error('来源验证失败，请使用本站后台',403)
+  const expected = (process.env.VERCEL ? 'https:' : req.nextUrl.protocol) + '//' + req.headers.get('host')
+  if (origin !== expected || req.headers.get('x-studio') !== '1') return error('来源验证失败，请使用本站后台',403)
   const type = req.headers.get('content-type')?.split(';')[0]
   if (!['application/json','image/jpeg'].includes(type)) return error('不支持此格式',415)
   try {
