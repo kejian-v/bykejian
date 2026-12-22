@@ -1,0 +1,60 @@
+import {chromium} from '../../browser/node_modules/playwright-core/index.mjs'
+import {readFile} from 'node:fs/promises'
+import {randomUUID} from 'node:crypto'
+import assert from 'node:assert/strict'
+const url='http://127.0.0.1:3000'
+for(let i=0;i<30;i++){
+  try { if((await fetch(url+'/admin')).ok) break } catch {}
+  await new Promise(r=>setTimeout(r,500))
+}
+const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'})
+try {
+  const page=await browser.newPage({viewport:{width:390,height:844}})
+  page.setDefaultTimeout(9000)
+  page.on('dialog',d=>d.accept())
+  page.on('pageerror',e=>console.log('browser error',e.message))
+  page.on('response',res=>{if(res.status()>=400) console.log('response',res.url(),res.status())})
+  const button=name=>page.getByRole('button',{name,exact:true}).click()
+  const check=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  const password=randomUUID()
+  const email='test@example.invalid'
+  await page.goto(url+'/admin')
+  await check()
+  await button('生成激活码 →')
+  await page.locator('[name=code]').waitFor()
+  await page.fill('[name=code]',await readFile('mock-activation.txt','utf8'))
+  await page.fill('[name=email]',email)
+  await page.fill('[name=password]',password)
+  await page.fill('[name=repeat]',password)
+  await button('启用并登录 →')
+  await button('＋ 写文章')
+  console.log('Owner activated')
+  await check()
+  await page.fill('.headline','测试游记')
+  await page.fill('textarea','第一篇正文')
+  const png=await page.screenshot()
+  await page.locator('input[type=file]').setInputFiles({name:'example.png',mimeType:'image/png',buffer:png})
+  await page.waitForSelector('.shot img')
+  const img=await page.locator('.shot img').getAttribute('src')
+  assert.equal((await fetch(url+img)).status,404)
+  await button('预览')
+  await page.getByText('第一篇正文').waitFor()
+  await button('发布 ↗')
+  const link=page.getByText('查看 ↗')
+  await link.waitFor()
+  const path=await link.getAttribute('href')
+  assert.equal((await fetch(url+img)).status,200)
+  assert.ok((await (await fetch(url+path)).text()).includes('第一篇正文'))
+  assert.ok((await (await fetch(url)).text()).includes('测试游记'))
+  console.log('Private photo, preview and publication passed')
+  await button('退出登录')
+  await page.fill('[name=email]',email)
+  await page.fill('[name=password]',password)
+  await button('登录 →')
+  await button('撤下')
+  await page.getByText('已移回草稿',{exact:false}).waitFor()
+  assert.equal((await fetch(url+img)).status,404)
+  assert.equal((await fetch(url+'/api/studio')).status,401)
+  assert.ok(!(await (await fetch(url+path)).text()).includes('第一篇正文'))
+  console.log('Login, withdrawal and access controls passed')
+} finally {await browser.close()}

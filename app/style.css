@@ -99,3 +99,11 @@ footer{background:#0b0b0b;color:#fff}
   .section-head a{display:none}
   .manifesto-copy h2{font-size:38px}
 }
+
+.studio-link{font-size:11px;color:#bbb;margin-left:14px}
+.journal-row{display:grid;grid-template-columns:115px 1fr auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:23px 0}
+.journal-row:hover strong{text-decoration:underline;text-underline-offset:5px}
+.journal-row time,.journal-row span{font:12px Arial;color:#666;letter-spacing:.07em}
+.journal-row strong{font:normal 22px Georgia,serif;overflow-wrap:anywhere}
+.story-copy,.gallery-card,.hero-meta{overflow-wrap:anywhere}
+@media(max-width:600px){.journal-row{grid-template-columns:1fr auto}.journal-row time{grid-column:1/-1}.journal-row strong{font-size:18px}}

@@ -1,4 +1,8 @@
 import './style.css';
+import {published} from '../lib/studio'
+import {media} from '../lib/model.mjs'
+export const dynamic = 'force-dynamic'
+
 
 const stories = [
   {
@@ -35,11 +39,18 @@ const galleries = [
   ['PORTRAIT', 'People / Emotion', 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=900&q=85'],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const {live,hero} = await published()
+  const cover = live.find(x => x.id === hero)
+  const posts = live.filter(x => x.kind === 'post')
+  const albums = live.filter(x => x.kind === 'album')
+  const picks = live.filter(x => x.featured)
+  const highlights = [...picks,...posts.filter(x => !x.featured)].slice(0,4)
+  const route = item => '/journal/' + item.id
   return (
     <main>
       <section className="hero" id="home">
-        <div className="hero-bg" />
+        <div className="hero-bg" style={cover ? {backgroundImage:"url("+media(cover.photos[0].id)+")"} : undefined} />
         <div className="hero-shade" />
         <header className="nav shell">
           <a className="brand" href="#home">BY KEJIAN</a>
@@ -63,8 +74,8 @@ export default function Home() {
         </div>
 
         <div className="hero-meta shell">
-          <span>01 / 05</span>
-          <span>Mt. Fuji<br/>Japan, 2026</span>
+          <span>{cover ? 'COVER' : '01 / 05'}</span>
+          {cover ? <a href={route(cover)}>{cover.title}<br/>{cover.place} · {cover.date}</a> : <span>Mt. Fuji<br/>Japan, 2026</span>}
         </div>
       </section>
 
@@ -74,7 +85,14 @@ export default function Home() {
           <a href="#journal">VIEW ALL →</a>
         </div>
         <div className="stories-grid">
-          {stories.map((s) => (
+          {highlights.length ? highlights.map(item => (
+            <a className="story-card" key={item.id} href={route(item)}>
+              {item.photos.length > 0 && <img src={media(item.photos[0].id)} alt={item.title}/>}
+              <div className="story-overlay"/>
+              <div className="story-copy"><h3>{item.title}</h3><p className="date">{item.date}</p><p className="story-sub">{item.place}</p></div>
+              <span className="arrow">→</span>
+            </a>
+          )) : stories.map((s) => (
             <article className="story-card" key={s.title}>
               <img src={s.image} alt={s.title}/>
               <div className="story-overlay" />
@@ -95,7 +113,12 @@ export default function Home() {
           <a href="#photography">EXPLORE GALLERIES →</a>
         </div>
         <div className="gallery-grid">
-          {galleries.map(([title, sub, image]) => (
+          {albums.length ? albums.map(item => (
+            <a className="gallery-card" key={item.id} href={route(item)}>
+              <img loading="lazy" src={media(item.photos[0].id)} alt={item.title}/>
+              <h3>{item.title}</h3><p>{item.place} · {item.photos.length} photos</p>
+            </a>
+          )) : galleries.map(([title, sub, image]) => (
             <article className="gallery-card" key={title}>
               <img src={image} alt={title}/>
               <h3>{title}</h3>
@@ -105,7 +128,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto" id="journal">
+      {live.length > 0 && <section id="journal" className="section shell">
+        <div className="section-head"><h2>JOURNAL</h2><a href="#home">BACK TO TOP ↑</a></div>
+        {live.map(x => <a key={x.id} className="journal-row" href={route(x)}>
+          <time>{x.date}</time><strong>{x.title}</strong><span>{x.kind === 'album' ? 'ALBUM' : x.place} ↗</span>
+        </a>)}
+      </section>}
+      <section className="manifesto" id={live.length ? undefined : 'journal'}>
         <div className="manifesto-copy">
           <h2>A CALMER<br/>WAY TO SEE<br/>THE WORLD.</h2>
           <p>TRAVEL FURTHER&nbsp;&nbsp; / &nbsp;&nbsp;SHOOT DEEPER&nbsp;&nbsp; / &nbsp;&nbsp;LIVE BRIGHTER</p>
@@ -122,7 +151,7 @@ export default function Home() {
       <footer>
         <div className="shell footer-inner">
           <div>
-            <strong>BY KEJIAN</strong>
+            <strong>BY KEJIAN</strong> <a className="studio-link" href="/admin">创作室</a>
             <p>© 2026 BY KEJIAN. ALL RIGHTS RESERVED.</p>
           </div>
           <nav>
@@ -132,7 +161,7 @@ export default function Home() {
             <a href="#journal">JOURNAL</a>
             <a href="#about">ABOUT</a>
           </nav>
-          <div className="footer-icons">◎ &nbsp; ▶ &nbsp; ↑</div>
+          <div className="footer-icons"><a href="#home">↑</a></div>
         </div>
       </footer>
     </main>
